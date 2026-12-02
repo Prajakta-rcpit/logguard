@@ -1,0 +1,10 @@
+2026-12-02 10:00:00 INFO Application started
+2026-12-02 10:00:05 INFO User 101 logged in
+2026-12-02 10:01:10 WARNING API response is slower than expected
+2026-12-02 10:02:00 ERROR Database connection failed
+2026-12-02 10:02:10 INFO Retrying database connection
+2026-12-02 10:02:20 ERROR Database connection failed
+2026-12-02 10:03:00 WARNING Export job is taking longer than usual
+2026-12-02 10:04:00 ERROR Payment processing failed
+2026-12-02 10:05:00 INFO Application health check passed
+2026-12-02 10:06:00 CRITICAL Database connection pool exhausted

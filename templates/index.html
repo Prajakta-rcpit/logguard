@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogGuard | Log Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><span>LogGuard</span></div>
+      <div class="side-label">MONITORING</div>
+      <a class="nav-link active" href="/"><span>▦</span> Overview</a>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>API connection</strong><small id="apiStatus">Checking...</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+          <h1>Log monitoring</h1>
+          <p class="subtitle">Track application activity and investigate errors.</p>
+        </div>
+        <button class="refresh-btn" id="refreshBtn">↻ <span>Refresh data</span></button>
+      </header>
+
+      <section class="source-row">
+        <div><span class="source-indicator"></span><span>Analyzing sample log</span><code>sample_logs/app.log</code></div>
+        <span class="updated" id="lastUpdated">Waiting for data</span>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-heading">Total log entries <span class="stat-icon blue">≡</span></div><div class="stat-value" id="totalLogs">—</div><div class="stat-note">Entries processed</div></article>
+        <article class="stat-card"><div class="stat-heading">Errors <span class="stat-icon red">!</span></div><div class="stat-value" id="errorCount">—</div><div class="stat-note">ERROR and CRITICAL</div></article>
+        <article class="stat-card"><div class="stat-heading">Warnings <span class="stat-icon amber">△</span></div><div class="stat-value" id="warningCount">—</div><div class="stat-note">Needs attention</div></article>
+        <article class="stat-card"><div class="stat-heading">Service status <span class="stat-icon green">✓</span></div><div class="stat-value status-value" id="serviceStatus">—</div><div class="stat-note">Flask API health</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel distribution-panel">
+          <div class="panel-heading"><div><h2>Log distribution</h2><p>Breakdown by severity level</p></div><span class="live-tag">LIVE DATA</span></div>
+          <div id="distribution" class="distribution"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Most repeated errors</h2><p>Grouped by error message</p></div></div>
+          <div id="topErrors" class="top-errors"><p class="empty">Loading error summary...</p></div>
+        </article>
+      </section>
+
+      <section class="panel errors-panel">
+        <div class="panel-heading"><div><h2>Latest errors</h2><p>Most recent error and critical log entries</p></div><span class="count-pill" id="latestCount">0 records</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>TIMESTAMP</th><th>LEVEL</th><th>MESSAGE</th></tr></thead><tbody id="errorsTable"><tr><td colspan="3" class="empty">Loading logs...</td></tr></tbody></table>
+        </div>
+      </section>
+      <footer>LogGuard <span>•</span> Lightweight application log analyzer</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
